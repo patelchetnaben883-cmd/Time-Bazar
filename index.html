@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Time Bazar</title>
+<meta name="claude:search" content="6 અલગ બોક્સમાં એક-એક અંક નાખીને 1+3 અને 4+6 નંબરના અંકોનો સરવાળો કરી, તેમાં 1 ઉમેરીને C અને D જવાબ આપતી સરળ ગુજરાતી કેલ્ક્યુલેટર એપ. 9 થી મોટી સંખ્યામાં છેલ્લો અંક જ લેવાય છે.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--accent:#4f46e5;--line:#c9cfdd;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -14,6 +15,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .wrap{max-width:420px;margin:0 auto}
 h1{font-size:34px;font-weight:800;margin:8px 0 16px;text-align:center;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.td{font-size:20px;font-weight:700;margin-bottom:6px}
 .t{display:block;white-space:nowrap;overflow:hidden;font-size:20px;font-weight:700;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;margin-bottom:10px}
 .boxes{display:flex;gap:8px}
 .boxes input{flex:1;min-width:0;width:100%;height:56px;font-size:28px;text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);padding:0}
@@ -22,11 +24,30 @@ h1{font-size:34px;font-weight:800;margin:8px 0 16px;text-align:center;background
 .fin{display:flex;gap:12px}
 .fin div{flex:1;text-align:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}
 .fin b{display:block;font-size:52px;color:var(--ok);line-height:1.1}
+.fin small{color:var(--muted);font-size:14px}
 button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);color:#fff;font-size:22px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ad{display:block;margin:0 0 14px;padding:16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#232f3e,#37475a);border:2px solid #ff9900;position:relative;text-align:center}
+.ad-tag{position:absolute;top:6px;right:10px;font-size:11px;opacity:.7}
+.ad-title{display:block;font-size:22px;font-weight:800;margin-bottom:4px}
+.ad-sub{display:block;font-size:15px;opacity:.9;margin-bottom:12px}
+.ad-btn{display:inline-block;background:#ff9900;color:#111;font-weight:800;font-size:18px;padding:10px 26px;border-radius:999px}
+.ad{animation:adIn .5s ease}
+@keyframes adIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ad-emoji{display:block;font-size:44px;line-height:1.1;margin-bottom:4px}
+.ad-dots{text-align:center;margin:-6px 0 10px}
+.ad-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 3px}
+.ad-dots i.on{background:#ff9900}
+.adtop{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid #ff9900;margin-bottom:6px;animation:adIn .5s ease}
+.adtop .e{font-size:22px}
+.adtop .x{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adtop .j{font-size:10px;opacity:.7;font-weight:400}
+.adtop .g{background:#ff9900;color:#111;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.ad-note{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 6px}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div id="adtop"></div>
 <h1>Time Bazar</h1>
 <div class="card">
 <span class="t">ઓપન પેનલ અને ક્લોજ પેનલ ના અંક નાખો</span>
@@ -36,6 +57,8 @@ button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;ba
 <div class="card" id="res" style="display:none">
 <div class="fin"><div><b id="c"></b></div><div><b id="d"></b></div></div>
 </div>
+<div id="adbox"></div>
+<div class="ad-note">Amazon Associate તરીકે, લાયક ખરીદી પર મને કમિશન મળે છે.</div>
 </div>
 <div class="credit">King of Jagdish Patel</div>
 <script>
@@ -85,6 +108,52 @@ function calc(){
   res.style.display='block';
 }
 document.getElementById('clr').onclick=function(){bx.forEach(function(b){b.value=''});bx[0].focus();calc()};
+/* ===== Amazon બેનર: અહીં પ્રોડક્ટ ઉમેરો/બદલો ===== */
+var PRODUCTS=[
+  {emoji:'📱',title:'સ્માર્ટફોન',sub:'નવા મોબાઇલ જુઓ',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🎧',title:'ઇયરફોન અને હેડફોન',sub:'મનપસંદ મ્યુઝિક માટે',bg:'linear-gradient(135deg,#1e3a8a,#3b82f6)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'⌚',title:'સ્માર્ટવોચ',sub:'સ્ટાઇલ અને ફિટનેસ સાથે',bg:'linear-gradient(135deg,#065f46,#10b981)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🏠',title:'ઘર અને કિચનનો સામાન',sub:'રોજિંદા કામ સહેલા બનાવો',bg:'linear-gradient(135deg,#9a3412,#f97316)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'👕',title:'ફેશન અને કપડાં',sub:'નવા લુક માટે',bg:'linear-gradient(135deg,#9d174d,#ec4899)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🌱',title:'ગાર્ડનિંગ અને છોડ',sub:'ઘરે બાગ બનાવો',bg:'linear-gradient(135deg,#166534,#4ade80)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'📚',title:'પુસ્તકો',sub:'વાંચવાની મજા માણો',bg:'linear-gradient(135deg,#6b21a8,#a855f7)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'💡',title:'ઇલેક્ટ્રોનિક્સ',sub:'કામની વસ્તુઓ એક જગ્યાએ',bg:'linear-gradient(135deg,#0f172a,#475569)',link:'https://link.amazon/B06q8It2Y'}
+  /* નવી પ્રોડક્ટ માટે ઉપરની છેલ્લી લાઈન પછી , મૂકીને આ રીતે લખો:
+  ,{emoji:'🌱',title:'પ્રોડક્ટનું નામ',sub:'ટૂંકી લાઈન',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://amzn.to/xxxx'}
+  */
+];
+var adI=0,adBox=document.getElementById('adbox'),adTop=document.getElementById('adtop');
+function adShow(){
+  var p=PRODUCTS[adI];
+  adBox.innerHTML='';
+  var a=document.createElement('a');
+  a.className='ad';a.href=p.link;a.target='_blank';a.rel='sponsored noopener nofollow';if(p.bg)a.style.background=p.bg;
+  [['ad-tag','જાહેરાત','span'],['ad-emoji',p.emoji||'🛒','span'],['ad-title',p.title,'span'],['ad-sub',p.sub||'','span'],['ad-btn','હમણાં જુઓ ›','span']].forEach(function(x){
+    var s=document.createElement(x[2]);s.className=x[0];s.textContent=x[1];a.appendChild(s);
+  });
+  adBox.appendChild(a);
+  if(PRODUCTS.length>1){
+    var d=document.createElement('div');d.className='ad-dots';
+    PRODUCTS.forEach(function(_,k){var i=document.createElement('i');if(k===adI)i.className='on';d.appendChild(i)});
+    adBox.appendChild(d);
+  }
+  adTopShow();
+}
+function adTopShow(){
+  var p=PRODUCTS[adI];
+  adTop.innerHTML='';
+  var a=document.createElement('a');
+  a.className='adtop';a.href=p.link;a.target='_blank';a.rel='sponsored noopener nofollow';
+  if(p.bg)a.style.background=p.bg;
+  [['e',p.emoji||'🛒'],['x',p.title],['g','જુઓ ›']].forEach(function(x){
+    var s=document.createElement('span');s.className=x[0];s.textContent=x[1];
+    if(x[0]==='x'){var j=document.createElement('span');j.className='j';j.textContent=' જાહેરાત';s.appendChild(j)}
+    a.appendChild(s);
+  });
+  adTop.appendChild(a);
+}
+adShow();
+if(PRODUCTS.length>1)setInterval(function(){adI=(adI+1)%PRODUCTS.length;adShow()},3500);
 </script>
 </body>
 </html>
