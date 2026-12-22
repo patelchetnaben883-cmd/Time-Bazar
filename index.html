@@ -43,6 +43,7 @@ button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;ba
 .adtop .j{font-size:10px;opacity:.7;font-weight:400}
 .adtop .g{background:#ff9900;color:#111;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
 .ad-note{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 6px}
+.sharebtn{background:linear-gradient(90deg,#16a34a,#22c55e)!important;margin-top:0!important;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -59,8 +60,9 @@ button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;ba
 </div>
 <div id="adbox"></div>
 <div class="ad-note">Amazon Associate તરીકે, લાયક ખરીદી પર મને કમિશન મળે છે.</div>
+<button id="share" class="sharebtn">📤 મિત્રોને શેર કરો</button>
 </div>
-<div class="credit">King of Jagdish Patel</div>
+<div class="credit">King of JP</div>
 <script>
 var wrap=document.getElementById('boxes'),bx=[];
 for(var i=0;i<6;i++){
@@ -154,6 +156,24 @@ function adTopShow(){
 }
 adShow();
 if(PRODUCTS.length>1)setInterval(function(){adI=(adI+1)%PRODUCTS.length;adShow()},3500);
+
+/* ===== શેર બટન ===== */
+document.getElementById('share').onclick=function(){
+  var btn=this;
+  var data={title:document.title,text:'🎯 '+document.title+' - અંક નાખો અને પરિણામ જુઓ',url:location.href};
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+    return;
+  }
+  var link=data.text+' '+data.url;
+  function wa(){window.open('https://wa.me/?text='+encodeURIComponent(link),'_blank')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(data.url).then(function(){
+      var old=btn.textContent;btn.textContent='✅ લિંક કૉપી થઈ ગઈ';
+      setTimeout(function(){btn.textContent=old},2000);
+    }).catch(wa);
+  }else{wa()}
+};
 </script>
 </body>
 </html>
