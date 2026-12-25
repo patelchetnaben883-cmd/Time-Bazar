@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>Time Bazar</title>
-<meta name="claude:search" content="6 અલગ બોક્સમાં એક-એક અંક નાખીને 1+3 અને 4+6 નંબરના અંકોનો સરવાળો કરી, તેમાં 1 ઉમેરીને C અને D જવાબ આપતી સરળ ગુજરાતી કેલ્ક્યુલેટર એપ. 9 થી મોટી સંખ્યામાં છેલ્લો અંક જ લેવાય છે.">
+<title>नई साइट</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--accent:#4f46e5;--line:#c9cfdd;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -24,6 +23,8 @@ h1{font-size:34px;font-weight:800;margin:8px 0 16px;text-align:center;background
 .fin{display:flex;gap:12px}
 .fin div{flex:1;text-align:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}
 .fin b{display:block;font-size:52px;color:var(--ok);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 0;background:var(--bg);font-size:28px;font-weight:700;color:var(--ok)}
 .fin small{color:var(--muted);font-size:14px}
 button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);color:#fff;font-size:22px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .ad{display:block;margin:0 0 14px;padding:16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#232f3e,#37475a);border:2px solid #ff9900;position:relative;text-align:center}
@@ -44,84 +45,43 @@ button{width:100%;margin-top:12px;padding:16px;border-radius:12px;border:none;ba
 .adtop .g{background:#ff9900;color:#111;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
 .ad-note{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 6px}
 .sharebtn{background:linear-gradient(90deg,#16a34a,#22c55e)!important;margin-top:0!important;margin-bottom:12px}
+.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.navgrid button{margin:0;padding:12px 6px;font-size:16px}
+.menubtn{margin:0 0 14px;padding:22px 10px;font-size:26px}
+.sub{text-align:center;color:var(--muted);margin:-8px 0 16px;font-size:15px}
+.disc{text-align:center;font-size:15px;line-height:1.5;font-weight:600;margin:4px 0 14px;color:var(--text)}
+[id^="admid"] .adtop{margin-bottom:14px}
+#adbox .ad{padding:10px 12px;margin-bottom:10px}
+#adbox .ad-emoji{font-size:28px;margin-bottom:0}
+#adbox .ad-title{font-size:17px;margin-bottom:2px}
+#adbox .ad-sub{font-size:13px;margin-bottom:8px}
+#adbox .ad-btn{font-size:15px;padding:6px 20px}
+.gowrap{min-height:42vh;display:flex;align-items:center}
+.gobtn{display:block;width:100%;text-align:center;padding:24px 12px;border-radius:18px;font-size:26px;font-weight:800;line-height:1.4;color:#fff;text-decoration:none;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div id="adtop"></div>
-<h1>Time Bazar</h1>
-<div class="card">
-<span class="t">ઓપન પેનલ અને ક્લોજ પેનલ ના અંક નાખો</span>
-<div class="boxes" id="boxes"></div>
-<button id="clr">ભૂંસો</button>
-</div>
-<div class="card" id="res" style="display:none">
-<div class="fin"><div><b id="c"></b></div><div><b id="d"></b></div></div>
-</div>
+<div class="gowrap"><a class="gobtn" href="https://patelchetnaben883-cmd.github.io/Panel-Ank-Calculator/">👉 हमारी नई साइट पर जाइए.</a></div>
 <div id="adbox"></div>
-<div class="ad-note">Amazon Associate તરીકે, લાયક ખરીદી પર મને કમિશન મળે છે.</div>
-<button id="share" class="sharebtn">📤 મિત્રોને શેર કરો</button>
+<div class="ad-note">Amazon Associate के रूप में, योग्य खरीदारी पर मुझे कमीशन मिलता है.</div>
 </div>
 <div class="credit">King of JP</div>
 <script>
-var wrap=document.getElementById('boxes'),bx=[];
-for(var i=0;i<6;i++){
-  var e=document.createElement('input');
-  e.type='text';e.inputMode='numeric';e.maxLength=1;e.placeholder=' ';e.autocomplete='off';
-  e.setAttribute('aria-label',(i+1)+' નંબરનો અંક');
-  wrap.appendChild(e);bx.push(e);
-}
-function fillFrom(start,str){
-  var d=str.replace(/\D/g,'');
-  for(var k=0;k<d.length&&start+k<6;k++)bx[start+k].value=d[k];
-  var next=Math.min(start+d.length,5);
-  bx[next].focus();
-}
-bx.forEach(function(el,i){
-  el.addEventListener('input',function(){
-    var v=el.value.replace(/\D/g,'');
-    if(v.length>1){fillFrom(i,v)}
-    else{el.value=v;if(v&&i<5)bx[i+1].focus()}
-    calc();
-  });
-  el.addEventListener('keydown',function(ev){
-    if(ev.key==='Backspace'&&!el.value&&i>0){bx[i-1].focus();bx[i-1].value='';calc()}
-  });
-  el.addEventListener('focus',function(){el.select()});
-  el.addEventListener('paste',function(ev){
-    ev.preventDefault();
-    var t=(ev.clipboardData||window.clipboardData).getData('text');
-    fillFrom(i,t);calc();
-  });
-});
-function fitT(){var t=document.querySelector('.t'),s=20;t.style.fontSize=s+'px';while(t.scrollWidth>t.clientWidth&&s>8){s-=0.5;t.style.fontSize=s+'px'}}
-fitT();window.addEventListener('resize',fitT);
-function last(n){return n%10}
-function calc(){
-  var res=document.getElementById('res');
-  var n=bx.map(function(b){return b.value});
-  if(n.some(function(x){return x===''})){res.style.display='none';return}
-  n=n.map(Number);
-  var A=last(n[0]+n[2]),B=last(n[3]+n[5]);
-  var Cv=last(A+1),Dv=last(B+1);
-  if(Cv===Dv)Dv=last(Dv+5);
-  document.getElementById('c').textContent=Cv;
-  document.getElementById('d').textContent=Dv;
-  res.style.display='block';
-}
-document.getElementById('clr').onclick=function(){bx.forEach(function(b){b.value=''});bx[0].focus();calc()};
+var cur=null;
 /* ===== Amazon બેનર: અહીં પ્રોડક્ટ ઉમેરો/બદલો ===== */
 var PRODUCTS=[
-  {emoji:'📱',title:'સ્માર્ટફોન',sub:'નવા મોબાઇલ જુઓ',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'🎧',title:'ઇયરફોન અને હેડફોન',sub:'મનપસંદ મ્યુઝિક માટે',bg:'linear-gradient(135deg,#1e3a8a,#3b82f6)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'⌚',title:'સ્માર્ટવોચ',sub:'સ્ટાઇલ અને ફિટનેસ સાથે',bg:'linear-gradient(135deg,#065f46,#10b981)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'🏠',title:'ઘર અને કિચનનો સામાન',sub:'રોજિંદા કામ સહેલા બનાવો',bg:'linear-gradient(135deg,#9a3412,#f97316)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'👕',title:'ફેશન અને કપડાં',sub:'નવા લુક માટે',bg:'linear-gradient(135deg,#9d174d,#ec4899)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'🌱',title:'ગાર્ડનિંગ અને છોડ',sub:'ઘરે બાગ બનાવો',bg:'linear-gradient(135deg,#166534,#4ade80)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'📚',title:'પુસ્તકો',sub:'વાંચવાની મજા માણો',bg:'linear-gradient(135deg,#6b21a8,#a855f7)',link:'https://link.amazon/B06q8It2Y'},
-  {emoji:'💡',title:'ઇલેક્ટ્રોનિક્સ',sub:'કામની વસ્તુઓ એક જગ્યાએ',bg:'linear-gradient(135deg,#0f172a,#475569)',link:'https://link.amazon/B06q8It2Y'}
-  /* નવી પ્રોડક્ટ માટે ઉપરની છેલ્લી લાઈન પછી , મૂકીને આ રીતે લખો:
-  ,{emoji:'🌱',title:'પ્રોડક્ટનું નામ',sub:'ટૂંકી લાઈન',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://amzn.to/xxxx'}
+  {emoji:'📱',title:'स्मार्टफोन',sub:'नए मोबाइल देखें',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🎧',title:'ईयरफोन और हेडफोन',sub:'पसंदीदा म्यूज़िक के लिए',bg:'linear-gradient(135deg,#1e3a8a,#3b82f6)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'⌚',title:'स्मार्टवॉच',sub:'स्टाइल और फिटनेस के साथ',bg:'linear-gradient(135deg,#065f46,#10b981)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🏠',title:'घर और किचन का सामान',sub:'रोज़ के काम आसान बनाएं',bg:'linear-gradient(135deg,#9a3412,#f97316)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'👕',title:'फैशन और कपड़े',sub:'नए लुक के लिए',bg:'linear-gradient(135deg,#9d174d,#ec4899)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'🌱',title:'गार्डनिंग और पौधे',sub:'घर पर बगीचा बनाएं',bg:'linear-gradient(135deg,#166534,#4ade80)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'📚',title:'किताबें',sub:'पढ़ने का मज़ा लें',bg:'linear-gradient(135deg,#6b21a8,#a855f7)',link:'https://link.amazon/B06q8It2Y'},
+  {emoji:'💡',title:'इलेक्ट्रॉनिक्स',sub:'काम की चीज़ें एक जगह',bg:'linear-gradient(135deg,#0f172a,#475569)',link:'https://link.amazon/B06q8It2Y'}
+  /* नई प्रोडक्ट के लिए ऊपर की आखिरी लाइन के बाद , लगाकर ऐसे लिखें:
+  ,{emoji:'🌱',title:'प्रोडक्ट का नाम',sub:'छोटी लाइन',bg:'linear-gradient(135deg,#232f3e,#37475a)',link:'https://amzn.to/xxxx'}
   */
 ];
 var adI=0,adBox=document.getElementById('adbox'),adTop=document.getElementById('adtop');
@@ -130,7 +90,7 @@ function adShow(){
   adBox.innerHTML='';
   var a=document.createElement('a');
   a.className='ad';a.href=p.link;a.target='_blank';a.rel='sponsored noopener nofollow';if(p.bg)a.style.background=p.bg;
-  [['ad-tag','જાહેરાત','span'],['ad-emoji',p.emoji||'🛒','span'],['ad-title',p.title,'span'],['ad-sub',p.sub||'','span'],['ad-btn','હમણાં જુઓ ›','span']].forEach(function(x){
+  [['ad-tag','विज्ञापन','span'],['ad-emoji',p.emoji||'🛒','span'],['ad-title',p.title,'span'],['ad-sub',p.sub||'','span'],['ad-btn','अभी देखें ›','span']].forEach(function(x){
     var s=document.createElement(x[2]);s.className=x[0];s.textContent=x[1];a.appendChild(s);
   });
   adBox.appendChild(a);
@@ -140,40 +100,32 @@ function adShow(){
     adBox.appendChild(d);
   }
   adTopShow();
+  adMidShow();
 }
-function adTopShow(){
-  var p=PRODUCTS[adI];
-  adTop.innerHTML='';
+var TOP_LINK='https://amzn.to/4akFofV';
+var TOP_LINKS={
+ 'time-bazar':'https://www.amazon.in/shop/jmpatel0a?linkCode=spc&tag=jmpatel0a-21',
+ 'kalyan-day':'https://www.amazon.in/shop/jmpatel0a/photo/amzn1.shoppablemedia.v1.5f912e2c-9983-49ce-b239-b4c28c397ee9?linkCode=spc&tag=jmpatel0a-21&ref_=aip_sf_photo_spv_ofs_mixed_d',
+ 'milan-day':'https://www.amazon.in/shop/jmpatel0a/photo/amzn1.shoppablemedia.v1.5fe8494f-990d-4cf1-978b-512e6ad6484a?linkCode=spc&tag=jmpatel0a-21&ref_=aip_sf_photo_spv_ofs_mixed_d_f',
+ 'rajdhani-day':'https://www.amazon.in/shop/jmpatel0a/photo/amzn1.shoppablemedia.v1.f1ac8fa0-5ef9-4f35-b16a-4d68776d6647?linkCode=spc&tag=jmpatel0a-21&ref_=aip_sf_photo_spv_ofs_mixed_d_f'
+};
+function adTopShow(){adCompact(adTop,adI,(cur&&TOP_LINKS[cur])||TOP_LINK)}
+function adMidShow(){for(var i=0;i<3;i++){var el=document.getElementById('admid'+i);if(el)adCompact(el,(adI+2+i*2)%PRODUCTS.length)}}
+function adCompact(box,idx,lnk){
+  var p=PRODUCTS[idx];
+  box.innerHTML='';
   var a=document.createElement('a');
-  a.className='adtop';a.href=p.link;a.target='_blank';a.rel='sponsored noopener nofollow';
+  a.className='adtop';a.href=lnk||p.link;a.target='_blank';a.rel='sponsored noopener nofollow';
   if(p.bg)a.style.background=p.bg;
-  [['e',p.emoji||'🛒'],['x',p.title],['g','જુઓ ›']].forEach(function(x){
+  [['e',p.emoji||'🛒'],['x',p.title],['g','देखें ›']].forEach(function(x){
     var s=document.createElement('span');s.className=x[0];s.textContent=x[1];
-    if(x[0]==='x'){var j=document.createElement('span');j.className='j';j.textContent=' જાહેરાત';s.appendChild(j)}
+    if(x[0]==='x'){var j=document.createElement('span');j.className='j';j.textContent=' विज्ञापन';s.appendChild(j)}
     a.appendChild(s);
   });
-  adTop.appendChild(a);
+  box.appendChild(a);
 }
 adShow();
 if(PRODUCTS.length>1)setInterval(function(){adI=(adI+1)%PRODUCTS.length;adShow()},3500);
-
-/* ===== શેર બટન ===== */
-document.getElementById('share').onclick=function(){
-  var btn=this;
-  var data={title:document.title,text:'🎯 '+document.title+' - અંક નાખો અને પરિણામ જુઓ',url:location.href};
-  if(navigator.share){
-    navigator.share(data).catch(function(){});
-    return;
-  }
-  var link=data.text+' '+data.url;
-  function wa(){window.open('https://wa.me/?text='+encodeURIComponent(link),'_blank')}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(data.url).then(function(){
-      var old=btn.textContent;btn.textContent='✅ લિંક કૉપી થઈ ગઈ';
-      setTimeout(function(){btn.textContent=old},2000);
-    }).catch(wa);
-  }else{wa()}
-};
 </script>
 </body>
 </html>
